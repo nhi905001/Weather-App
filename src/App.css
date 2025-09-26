@@ -1,0 +1,83 @@
+body {
+  margin: 0;
+  font-family: "Roboto", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(
+    to right,
+    #6dd5ed,
+    #2193b0
+  ); /* Nền gradient xanh mát */
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Để header ở trên cùng */
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+#root {
+  width: 100%;
+  max-width: 900px; /* Chiều rộng tối đa của ứng dụng */
+}
+
+.App {
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  text-align: center;
+  margin: 20px auto;
+  min-height: calc(100vh - 40px); /* Đảm bảo app đủ cao */
+  display: flex;
+  flex-direction: column;
+}
+
+.App-header {
+  margin-bottom: 30px;
+}
+
+.App-header h1 {
+  color: #2193b0;
+  font-size: 2.5em;
+  font-weight: 700;
+  margin: 0;
+}
+
+main {
+  flex-grow: 1; /* Cho phép main chiếm không gian còn lại */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.weather-display {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  margin-top: 30px;
+}
+
+.message,
+.error-message {
+  font-size: 1.1em;
+  margin-top: 20px;
+  color: #555;
+}
+
+.error-message {
+  color: #d9534f;
+  font-weight: 500;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .App {
+    padding: 20px;
+  }
+  .App-header h1 {
+    font-size: 2em;
+  }
+}

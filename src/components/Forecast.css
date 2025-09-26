@@ -1,0 +1,100 @@
+.forecast-container {
+  background-color: #f7fcfd; /* Nền gần trắng */
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  margin: 0 auto;
+  max-width: 600px;
+  text-align: center;
+}
+
+.forecast-container h3 {
+  color: #007bb6;
+  font-size: 1.8em;
+  margin-bottom: 25px;
+}
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(100px, 1fr)
+  ); /* 5 cột trên desktop, tự điều chỉnh */
+  gap: 15px;
+}
+
+.forecast-day-card {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 15px 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.forecast-day-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.forecast-date {
+  font-size: 0.9em;
+  color: #555;
+  margin-bottom: 8px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.forecast-icon {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  margin-bottom: 5px;
+}
+
+.forecast-temp {
+  font-size: 1.5em;
+  font-weight: 700;
+  color: #2193b0;
+  margin: 5px 0;
+}
+
+.forecast-description {
+  font-size: 0.85em;
+  color: #777;
+  text-transform: capitalize;
+  margin-top: 5px;
+  height: 2.5em; /* Đảm bảo chiều cao cố định để tránh layout shift */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .forecast-grid {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(120px, 1fr)
+    ); /* 2-3 cột trên tablet */
+  }
+}
+
+@media (max-width: 480px) {
+  .forecast-grid {
+    grid-template-columns: 1fr 1fr; /* 2 cột trên mobile */
+  }
+  .forecast-container h3 {
+    font-size: 1.5em;
+  }
+  .forecast-day-card {
+    padding: 10px 5px;
+  }
+  .forecast-date {
+    font-size: 0.8em;
+  }
+  .forecast-temp {
+    font-size: 1.3em;
+  }
+}
